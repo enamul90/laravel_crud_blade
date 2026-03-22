@@ -11,12 +11,13 @@ return new class extends Migration
      */
     public function up(): void
     {
-    Schema::create('posts', function (Blueprint $table) {
-        $table->id();
-        $table->string('title');
-        $table->text('description');
-        $table->timestamps();
-    });
+        Schema::create('posts', function (Blueprint $table) {
+            $table->id();
+            $table->string('title');
+            $table->text('description');
+            $table->string('status'); // better as string or enum, not text
+            $table->timestamps(); // creates created_at and updated_at automatically
+        });
     }
 
     /**
@@ -27,3 +28,4 @@ return new class extends Migration
         Schema::dropIfExists('posts');
     }
 };
+

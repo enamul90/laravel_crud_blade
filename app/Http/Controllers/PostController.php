@@ -19,15 +19,22 @@ class PostController extends Controller
         return view('posts.create');
     }
 
+
     public function store(Request $request)
     {
-        $request->validate([
-            'title' => 'required',
-            'description' => 'required',
+        // Validate input
+        $validated = $request->validate([
+            'title' => 'required|string|max:255',
+            'description' => 'required|string',
+            'status' => 'required|string', // include status since it's in your migration
         ]);
 
-        Post::create($request->all());
-        return redirect()->route('posts.index')->with('success','Post created!');
+        // Create post safely with validated data
+        Post::create($validated);
+
+        return redirect()
+            ->route('posts.index')
+            ->with('success', 'Post created!');
     }
 
     public function edit(Post $post)
@@ -38,12 +45,12 @@ class PostController extends Controller
     public function update(Request $request, Post $post)
     {
         $post->update($request->all());
-        return redirect()->route('posts.index')->with('success','Post updated!');
+        return redirect()->route('posts.index')->with('success', 'Post updated!');
     }
 
     public function destroy(Post $post)
     {
         $post->delete();
-        return redirect()->route('posts.index')->with('success','Post deleted!');
+        return redirect()->route('posts.index')->with('success', 'Post deleted!');
     }
 }
